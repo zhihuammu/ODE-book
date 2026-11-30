@@ -11,9 +11,47 @@ fill-in of nonzero elements. One way to achieve this is to try to
 position the nonzero elements near the main or principal diagonal, so
 that reordering of rows and columns will not result in additional
 nonzero elements. The process of moving the nonzero element near the
-principal diagonal is the same as reducing the profile or the bandwidth
+principal diagonal is the same as reducing the bandwidth
 of the matrix.
 
+```{prf:definition} Matrix Bandwidth
+The bandwidth of a matrix $\mathbf{A}=[a_{ij}]$ is the maximum value of $|i-j|$ such that $a_{ij}\neq 0$. This quantity measures the maximum distance of a nonzero entry from the main diagonal, in terms of index positions.
+
+- Lower bandwidth
+
+    $$
+        w_L = \max\{i-j: \quad i>j, \quad a_{ij} \neq 0\}
+    $$
+
+- Upper bandwidth
+
+    $$
+        w_U = \max\{j-i: \quad j>i, \quad a_{ij} \neq 0\}
+    $$
+
+
+- Total bandwidth
+
+    $$
+        w_T = w_L + w_U + 1
+    $$
+
+Using lower bandwidth and upper bandwidth, the (half) bandwidth of $\mathbf{A}$ can also be calculated as 
+
+$$
+    w = \max (w_L, w_T)
+$$
+```
+
+:::{note}
+- A matrix is called a band matrix or banded matrix if its bandwidth is reasonably small. 
+
+- For a symmetric matrix, $W_L=W_U$.
+
+- For a diagonal matrix, $W_L=W_U=0$.
+:::
+
+<!-- 
 Consider an $n \times n$ matrix $A=(a_{ij})$. If all matrix elements are
 zero outside a diagonally confined band whose range is determined by
 constants $p$ and $q$;
@@ -27,11 +65,9 @@ distances above and below the main diagonal, then the bandwidth $bw$ is
 given by $bw=p+q+1$ (in other words, it is the smallest number of
 adjacent diagonals to which the non-zero elements are confined). 
 
-A
-matrix is called a band matrix or banded matrix if its bandwidth is
-reasonably small. 
 
-A band matrix with $p=q=0$ is a diagonal matrix;
+
+
 
 
 $$
@@ -43,7 +79,7 @@ A=\begin{bmatrix}
 \end{bmatrix}
 $$ 
 
-A band matrix with $p=q=1$ is a tridiagonal matrix; 
+A band matrix with $p=q=1$ is a tridiagonal matrix;  
 
 $$
 B=
@@ -54,6 +90,10 @@ B=
 0 & 0 & 1 & 1
 \end{bmatrix}
 $$ 
+
+-->
+
+````{prf:example}
 
 The indices of the nonzero elements for matrix $B$ are
 given in the following table, using the conventional numbering used in
@@ -93,32 +133,30 @@ following commands:-
     bw =
          1
 
-Note:
-
-    [i,j]=find(T); %returns the row and column indices for
-                   % the nonzero entries
-    bw=max(i-j)    %returns an array the same size as i
-                   %and j with the largest elements taken
-                   %from i or j.
-                   %the dimensions of i and j must match.
-
 :::{note}
-Note - in some textbooks and articles the bandwidth is given as
+The Matlab command
+
+    [i,j]=find(T); 
+
+returns the row and column indices for  the nonzero entries.
+
+:::
+````
+
+<!-- Note - in some textbooks and articles the bandwidth is given as
 $bw=p+q+1$ - the bandwidth of a tridiagonal matrix is given as 3 (i.e.
 $1(L) + 1(U) + 1(D)$). Also, when $p=q=2$ one has a pentadiagonal matrix
 and so on. Also, an upper triangular matrix is obtained when $q=0$,
 $q=n-1$, and similarly, with $p=n-1$, $q=0$, a lower triangular matrix
-is obtained.
-:::
+is obtained. -->
+
 
 ## Cuthill and McKee Reordering
 
 The most simple and popular method of minimizing the bandwidth was
 developed by Cuthill and McKee (1969). Later the method was improved by
 Alan George who developed the {index}`Reverse Cuthill and McKee` (RCM) method
-which is much more effective than the original CM algorithm. There are
-several other efficient bandwidth reduction methods used in re-ordering
-of sparse matrices, namely Minimum Degree Reordering method. The Cuthill
+which is much more effective than the original CM algorithm. The Cuthill
 and McKee algorithm is outlined in the following steps:-
 
 1.  For a given sparse symmetric matrix, plot the adjacency graph
@@ -356,9 +394,9 @@ found by using the MATLAB function `symrcm`
 
 
 Note that the half bandwidth of the reordered matrix $C$, using the
-original Cuthill-Mckee method is $bw =5$, and the half bandwidth of the
-reordered matrix $D$ is $bw =2$, using the MATLAB function `sysmrcm` for
-the reverse Cuthill-Mckee is $bw =2$, i.e. the same as that for matrix
+original Cuthill-Mckee method is $w =5$, and the half bandwidth of the
+reordered matrix $B$ is $w =2$, using the MATLAB function `sysmrcm` for
+the reverse Cuthill-Mckee is $w =2$, i.e. the same as that for matrix
 $B$. Hence, the Reverse Cuthill-Mckee algorithm for bandwidth reduction
 of sparse matrices seems to be the most effective reordering method.
 :::::
@@ -513,7 +551,7 @@ style="width:40.0%" alt="image" /></td>
 The {index}`minimum degree` algorithm attempts to reduce the fill-in caused by
 elimination such as Gaussian elimination, LU decomposition or the
 Cholesky decomposition. The computational costs of this algorithm is
-inexpensive, and it is easy to apply and effective for most problems
+not high, and it is easy to apply and effective for most problems
 which are not too large. However, most mathematical software packages
 such as MATLAB use an approximation minimum degree, rather than the
 exact degree to minimise the computational costs. The minimum degree
@@ -669,7 +707,7 @@ patterns from the results of the reordering by the RCM, CC and MD
 methods are summarised in Figure 6. Furthermore, using the MATLAB
 command $[L,U] = lu(A)$ the upper triangular matrix in $U$ for the full
 matrix A and the reordered matrices are also shown in Figure 6. \[ Note:
-for the original matrix $bw =18$ and for the RCM reordered matrix
+for the original matrix $w =18$ and for the RCM reordered matrix
 $bw =7$ were found using MATLAB\]
 
 ::::{grid}

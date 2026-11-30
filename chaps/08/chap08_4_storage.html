@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Monday 23 November 2026 15:23:12"/>
+    <meta name="docbuild:last-update" content="Monday 30 November 2026 14:25:00"/>
   </head>
   
   
@@ -502,8 +502,7 @@ scheme representation of matrix <span class="math notranslate nohighlight">\(A\)
 </tbody>
 </table>
 </div>
-<p>From the table, the second column <span class="math notranslate nohighlight">\(i = 4\)</span>, <span class="math notranslate nohighlight">\(j= 1\)</span>. This means the matrix
-element is 1 in this example. For sparse matrices, MATLAB uses the same
+<p>From the table, the second column <span class="math notranslate nohighlight">\(i = 4\)</span>, <span class="math notranslate nohighlight">\(j= 1\)</span> and <span class="math notranslate nohighlight">\(a_{ij}=1\)</span>. This means the matrix element <span class="math notranslate nohighlight">\(a_{41}=1\)</span>. For sparse matrices, MATLAB uses the same
 approach to store the nonzero elements and their indices. The
 <code class="docutils literal notranslate"><span class="pre">sparse</span></code> function generates matrices in the MATLAB sparse storage
 organisation. It converts a full matrix to sparse form by only
@@ -570,7 +569,7 @@ in <a class="reference internal" href="#example-8.5">Example 9.5</a>.</p>
 version, since the zero elements are not stored. For a large scale
 sparse matrix system, this leads to significant savings in data storage.
 For example for a <span class="math notranslate nohighlight">\(1100\times 1100\)</span> matrix the storage saving is
-significant:-</p>
+significant:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>full      1100x1100          9680000    double
 sparse    1100x1100          5004       double
 </pre></div>
@@ -684,7 +683,7 @@ By Dr Zhihua Ma
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Monday 23 November 2026 15:23:12.
+  Last updated on Monday 30 November 2026 14:25:00.
   <br/>
 </p>
   </div>

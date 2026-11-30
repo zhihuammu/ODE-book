@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Monday 23 November 2026 15:23:12"/>
+    <meta name="docbuild:last-update" content="Monday 30 November 2026 14:25:00"/>
   </head>
   
   
@@ -415,26 +415,39 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="matrix-sparsity-and-graph-theory">
 <h1><span class="section-number">9.3. </span>Matrix Sparsity and Graph Theory<a class="headerlink" href="#matrix-sparsity-and-graph-theory" title="Link to this heading">#</a></h1>
-<p>A graph <span class="math notranslate nohighlight">\(G = \{v,E\}\)</span> consists of a set of vertices <span class="math notranslate nohighlight">\(v\text{(nodes)}\)</span>
+<p>A graph <span class="math notranslate nohighlight">\(G = \{v,E\}\)</span> consists of a set of vertices <span class="math notranslate nohighlight">\(v\)</span> (nodes)
 and a set of edges <span class="math notranslate nohighlight">\(E\)</span> connecting the vertices. A graph can be used to
 represent the nonzero pattern of a sparse matrix. Any symmetric sparse
 matrix can be represented by a graph <span class="math notranslate nohighlight">\(G\)</span> where there is an edge from
-vertex <span class="math notranslate nohighlight">\(i\text{(row)}\)</span> to vertex <span class="math notranslate nohighlight">\(j\text{(column)}\)</span> and a letter
+vertex <span class="math notranslate nohighlight">\(i\)</span> (row) to vertex (column) and a letter
 or symbol represents the nonzero entry, e.g. <span class="math notranslate nohighlight">\(a_{ij}\)</span>.</p>
-<p>Associated with each graph is an <span class="target" id="index-0"></span>adjacency matrix <span class="math notranslate nohighlight">\(A = (a_{ij})\)</span>:</p>
+<p>Associated with each graph is an <span class="target" id="index-0"></span>adjacency matrix <span class="math notranslate nohighlight">\(A = [a_{ij}]\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}(a_{ij})=\begin{cases}
+\[\begin{split}[a_{ij}]=\begin{cases}
         1, &amp; \text{if an edge exists},\\
         0, &amp; \text{otherwise}.
     \end{cases}\end{split}\]</div>
 <p>The degree of a node in a graph is the number of nodes adjacent to it
 (or the number of edges connected to it).</p>
-<div class="proof example admonition" id="example-0">
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In practical applications, the nonzero entries of a sparse matrix are generally not restricted to unity but may assume arbitrary numerical values.</p>
+</div>
+<div class="proof example admonition" id="ch08-example-1">
 <p class="admonition-title"><span class="caption-number">Example 9.1 </span></p>
 <section class="example-content" id="proof-content">
-<p>Consider the following matrix <span class="math notranslate nohighlight">\(A\)</span> and its corresponding adjacency graph.</p>
+<p>Consider the following graphs and its adjacency matrix <span class="math notranslate nohighlight">\(A\)</span> (sometimes called connectivity matrix).</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Graph</div>
+<div class="figure" style="text-align: center"><p><img width="60%" src="../../_images/tikz-c218ed160db3f2c3dcf9da141a56c7c4124624ea.svg" alt="Figure made with TikZ" /></p>
+</div></div>
+</div>
+</div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
@@ -454,15 +467,6 @@ A=
 </div>
 </div>
 </div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Graph</div>
-<div class="figure" style="text-align: center"><p><img width="60%" src="../../_images/tikz-c218ed160db3f2c3dcf9da141a56c7c4124624ea.svg" alt="Figure made with TikZ" /></p>
-</div></div>
-</div>
-</div>
 </div>
 </div>
 <p>The following MATLAB .m file produces the adjacency graph of matrix A:</p>
@@ -480,12 +484,21 @@ Graph</div>
 </pre></div>
 </div>
 </section>
-</div><div class="proof example admonition" id="example-1">
+</div><div class="proof example admonition" id="ch08-example-2">
 <p class="admonition-title"><span class="caption-number">Example 9.2 </span></p>
 <section class="example-content" id="proof-content">
-<p>Consider the following matrix <span class="math notranslate nohighlight">\(A\)</span> and its corresponding adjacency graph.</p>
+<p>Consider the following graph and its adjacency matrix <span class="math notranslate nohighlight">\(A\)</span>.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Graph</div>
+<div class="figure" style="text-align: center"><p><img width="60%" src="../../_images/tikz-864756156e38069542588dd89486e81c4e9fa27a.svg" alt="Figure made with TikZ" /></p>
+</div></div>
+</div>
+</div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
@@ -504,15 +517,6 @@ A=
     \end{bmatrix}
 \end{split}\]</div>
 </div>
-</div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Graph</div>
-<div class="figure" style="text-align: center"><p><img width="60%" src="../../_images/tikz-864756156e38069542588dd89486e81c4e9fa27a.svg" alt="Figure made with TikZ" /></p>
-</div></div>
 </div>
 </div>
 </div>
@@ -535,7 +539,7 @@ Graph</div>
 <p>In MATLAB the function <strong>spy</strong> plots the sparsity pattern (i.e. the
 non-zero elements) of any matrix A.</p>
 </section>
-</div><div class="proof example admonition" id="example-2">
+</div><div class="proof example admonition" id="ch08-example-3">
 <p class="admonition-title"><span class="caption-number">Example 9.3 </span></p>
 <section class="example-content" id="proof-content">
 <p>Enter the matrix A in MATLAB</p>
@@ -553,10 +557,10 @@ non-zero elements) of any matrix A.</p>
 </div><p>The number of nonzero elements in matrix <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(10\)</span> and this is noted
 by <span class="math notranslate nohighlight">\(nnz=10\)</span> in Fig. 3.</p>
 </section>
-</div><div class="proof example admonition" id="example-3">
+</div><div class="proof example admonition" id="ch08-example-4">
 <p class="admonition-title"><span class="caption-number">Example 9.4 </span></p>
 <section class="example-content" id="proof-content">
-<p>Define the matrix <span class="math notranslate nohighlight">\(A\)</span>, from Example 2, in
+<p>Define the matrix <span class="math notranslate nohighlight">\(A\)</span>, from <a class="reference internal" href="#ch08-example-2">Example 9.2</a>, in
 MATLAB, followed by the command spy(A), gives:</p>
 <div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;&gt;</span><span class="w">   </span><span class="n">A</span><span class="p">=[</span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span>
 <span class="w">        </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span>
@@ -655,7 +659,7 @@ By Dr Zhihua Ma
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Monday 23 November 2026 15:23:12.
+  Last updated on Monday 30 November 2026 14:25:00.
   <br/>
 </p>
   </div>

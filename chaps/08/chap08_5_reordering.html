@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Monday 23 November 2026 15:23:12"/>
+    <meta name="docbuild:last-update" content="Monday 30 November 2026 14:25:00"/>
   </head>
   
   
@@ -439,41 +439,90 @@ fill-in of nonzero elements. One way to achieve this is to try to
 position the nonzero elements near the main or principal diagonal, so
 that reordering of rows and columns will not result in additional
 nonzero elements. The process of moving the nonzero element near the
-principal diagonal is the same as reducing the profile or the bandwidth
+principal diagonal is the same as reducing the bandwidth
 of the matrix.</p>
-<p>Consider an <span class="math notranslate nohighlight">\(n \times n\)</span> matrix <span class="math notranslate nohighlight">\(A=(a_{ij})\)</span>. If all matrix elements are
+<div class="proof definition admonition" id="definition-0">
+<p class="admonition-title"><span class="caption-number">Definition 9.2 </span> (Matrix Bandwidth)</p>
+<section class="definition-content" id="proof-content">
+<p>The bandwidth of a matrix <span class="math notranslate nohighlight">\(\mathbf{A}=[a_{ij}]\)</span> is the maximum value of <span class="math notranslate nohighlight">\(|i-j|\)</span> such that <span class="math notranslate nohighlight">\(a_{ij}\neq 0\)</span>. This quantity measures the maximum distance of a nonzero entry from the main diagonal, in terms of index positions.</p>
+<ul>
+<li><p>Lower bandwidth</p>
+<div class="math notranslate nohighlight">
+\[
+        w_L = \max\{i-j: \quad i&gt;j, \quad a_{ij} \neq 0\}
+    \]</div>
+</li>
+<li><p>Upper bandwidth</p>
+<div class="math notranslate nohighlight">
+\[
+        w_U = \max\{j-i: \quad j&gt;i, \quad a_{ij} \neq 0\}
+    \]</div>
+</li>
+<li><p>Total bandwidth</p>
+<div class="math notranslate nohighlight">
+\[
+        w_T = w_L + w_U + 1
+    \]</div>
+</li>
+</ul>
+<p>Using lower bandwidth and upper bandwidth, the (half) bandwidth of <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> can also be calculated as</p>
+<div class="math notranslate nohighlight">
+\[
+    w = \max (w_L, w_T)
+\]</div>
+</section>
+</div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>A matrix is called a band matrix or banded matrix if its bandwidth is reasonably small.</p></li>
+<li><p>For a symmetric matrix, <span class="math notranslate nohighlight">\(W_L=W_U\)</span>.</p></li>
+<li><p>For a diagonal matrix, <span class="math notranslate nohighlight">\(W_L=W_U=0\)</span>.</p></li>
+</ul>
+</div>
+<!-- 
+Consider an $n \times n$ matrix $A=(a_{ij})$. If all matrix elements are
 zero outside a diagonally confined band whose range is determined by
-constants <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span>;</p>
-<p><span class="math notranslate nohighlight">\(a_{ij}=0\)</span> <span class="math notranslate nohighlight">\(\text{if}\)</span> <span class="math notranslate nohighlight">\(j&lt;i-p\)</span> <span class="math notranslate nohighlight">\(\text{or}\)</span> <span class="math notranslate nohighlight">\(j&gt;i+q\)</span>; <span class="math notranslate nohighlight">\(p,q \geq 0\)</span></p>
-<p>(or <span class="math notranslate nohighlight">\(j-i&gt;p\)</span>, or <span class="math notranslate nohighlight">\(i-j&gt;q\)</span>; <span class="math notranslate nohighlight">\(p, q \geq 0\)</span> ),</p>
-<p>where <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> are the
-distances above and below the main diagonal, then the bandwidth <span class="math notranslate nohighlight">\(bw\)</span> is
-given by <span class="math notranslate nohighlight">\(bw=p+q+1\)</span> (in other words, it is the smallest number of
-adjacent diagonals to which the non-zero elements are confined).</p>
-<p>A
-matrix is called a band matrix or banded matrix if its bandwidth is
-reasonably small.</p>
-<p>A band matrix with <span class="math notranslate nohighlight">\(p=q=0\)</span> is a diagonal matrix;</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
+constants $p$ and $q$;
+
+$a_{ij}=0$ $\text{if}$ $j<i-p$ $\text{or}$ $j>i+q$; $p,q \geq 0$ 
+
+(or $j-i>p$, or $i-j>q$; $p, q \geq 0$ ), 
+
+where $p$ and $q$ are the
+distances above and below the main diagonal, then the bandwidth $bw$ is
+given by $bw=p+q+1$ (in other words, it is the smallest number of
+adjacent diagonals to which the non-zero elements are confined). 
+
+
+
+
+
+
+$$
 A=\begin{bmatrix}
-1 &amp; 0 &amp; 0 &amp; 0  \\
-0 &amp; 1 &amp; 0 &amp; 0  \\
-0 &amp; 0 &amp; 1 &amp; 0  \\
-0 &amp; 0 &amp; 0 &amp; 1
+1 & 0 & 0 & 0  \\
+0 & 1 & 0 & 0  \\
+0 & 0 & 1 & 0  \\
+0 & 0 & 0 & 1
 \end{bmatrix}
-\end{split}\]</div>
-<p>A band matrix with <span class="math notranslate nohighlight">\(p=q=1\)</span> is a tridiagonal matrix;</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
+$$ 
+
+A band matrix with $p=q=1$ is a tridiagonal matrix;  
+
+$$
 B=
 \begin{bmatrix}
-1 &amp; 1 &amp; 0 &amp; 0  \\
-1 &amp; 1 &amp; 1 &amp; 0  \\
-0 &amp; 1 &amp; 1 &amp; 1  \\
-0 &amp; 0 &amp; 1 &amp; 1
+1 & 1 & 0 & 0  \\
+1 & 1 & 1 & 0  \\
+0 & 1 & 1 & 1  \\
+0 & 0 & 1 & 1
 \end{bmatrix}
-\end{split}\]</div>
+$$ 
+
+-->
+<div class="proof example admonition" id="example-1">
+<p class="admonition-title"><span class="caption-number">Example 9.7 </span></p>
+<section class="example-content" id="proof-content">
 <p>The indices of the nonzero elements for matrix <span class="math notranslate nohighlight">\(B\)</span> are
 given in the following table, using the conventional numbering used in
 MATLAB.</p>
@@ -547,32 +596,27 @@ bw =
      1
 </pre></div>
 </div>
-<p>Note:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[i,j]=find(T); %returns the row and column indices for
-               % the nonzero entries
-bw=max(i-j)    %returns an array the same size as i
-               %and j with the largest elements taken
-               %from i or j.
-               %the dimensions of i and j must match.
-</pre></div>
-</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Note - in some textbooks and articles the bandwidth is given as
-<span class="math notranslate nohighlight">\(bw=p+q+1\)</span> - the bandwidth of a tridiagonal matrix is given as 3 (i.e.
-<span class="math notranslate nohighlight">\(1(L) + 1(U) + 1(D)\)</span>). Also, when <span class="math notranslate nohighlight">\(p=q=2\)</span> one has a pentadiagonal matrix
-and so on. Also, an upper triangular matrix is obtained when <span class="math notranslate nohighlight">\(q=0\)</span>,
-<span class="math notranslate nohighlight">\(q=n-1\)</span>, and similarly, with <span class="math notranslate nohighlight">\(p=n-1\)</span>, <span class="math notranslate nohighlight">\(q=0\)</span>, a lower triangular matrix
-is obtained.</p>
+<p>The Matlab command</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[i,j]=find(T); 
+</pre></div>
 </div>
+<p>returns the row and column indices for  the nonzero entries.</p>
+</div>
+</section>
+</div><!-- Note - in some textbooks and articles the bandwidth is given as
+$bw=p+q+1$ - the bandwidth of a tridiagonal matrix is given as 3 (i.e.
+$1(L) + 1(U) + 1(D)$). Also, when $p=q=2$ one has a pentadiagonal matrix
+and so on. Also, an upper triangular matrix is obtained when $q=0$,
+$q=n-1$, and similarly, with $p=n-1$, $q=0$, a lower triangular matrix
+is obtained. -->
 <section id="cuthill-and-mckee-reordering">
 <h2><span class="section-number">9.5.1. </span>Cuthill and McKee Reordering<a class="headerlink" href="#cuthill-and-mckee-reordering" title="Link to this heading">#</a></h2>
 <p>The most simple and popular method of minimizing the bandwidth was
 developed by Cuthill and McKee (1969). Later the method was improved by
 Alan George who developed the <span class="target" id="index-0"></span>Reverse Cuthill and McKee (RCM) method
-which is much more effective than the original CM algorithm. There are
-several other efficient bandwidth reduction methods used in re-ordering
-of sparse matrices, namely Minimum Degree Reordering method. The Cuthill
+which is much more effective than the original CM algorithm. The Cuthill
 and McKee algorithm is outlined in the following steps:-</p>
 <ol class="arabic simple">
 <li><p>For a given sparse symmetric matrix, plot the adjacency graph
@@ -610,7 +654,7 @@ other node, then we put a ‘-’ in the corresponding position in the queue
 column.</p>
 </div>
 <div class="proof example admonition" id="ch08-example-rcm">
-<p class="admonition-title"><span class="caption-number">Example 9.7 </span></p>
+<p class="admonition-title"><span class="caption-number">Example 9.8 </span></p>
 <section class="example-content" id="proof-content">
 <p>Consider the following sparse matrix and
 its corresponding adjacency plot:</p>
@@ -828,9 +872,9 @@ found by using the MATLAB function <code class="docutils literal notranslate"><s
 </div>
 </div>
 <p>Note that the half bandwidth of the reordered matrix <span class="math notranslate nohighlight">\(C\)</span>, using the
-original Cuthill-Mckee method is <span class="math notranslate nohighlight">\(bw =5\)</span>, and the half bandwidth of the
-reordered matrix <span class="math notranslate nohighlight">\(D\)</span> is <span class="math notranslate nohighlight">\(bw =2\)</span>, using the MATLAB function <code class="docutils literal notranslate"><span class="pre">sysmrcm</span></code> for
-the reverse Cuthill-Mckee is <span class="math notranslate nohighlight">\(bw =2\)</span>, i.e. the same as that for matrix
+original Cuthill-Mckee method is <span class="math notranslate nohighlight">\(w =5\)</span>, and the half bandwidth of the
+reordered matrix <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(w =2\)</span>, using the MATLAB function <code class="docutils literal notranslate"><span class="pre">sysmrcm</span></code> for
+the reverse Cuthill-Mckee is <span class="math notranslate nohighlight">\(w =2\)</span>, i.e. the same as that for matrix
 <span class="math notranslate nohighlight">\(B\)</span>. Hence, the Reverse Cuthill-Mckee algorithm for bandwidth reduction
 of sparse matrices seems to be the most effective reordering method.</p>
 </section>
@@ -844,11 +888,11 @@ such as the LU factorization and the Cholesky factorization, but its
 performance is not consistent overall and depends on the original
 matrix.</p>
 <div class="proof example admonition" id="ch08-example-columncount">
-<p class="admonition-title"><span class="caption-number">Example 9.8 </span></p>
+<p class="admonition-title"><span class="caption-number">Example 9.9 </span></p>
 <section class="example-content" id="proof-content">
 <p>Consider the sparse matrix and its
 corresponding adjacency graph from
-<a class="reference internal" href="#ch08-example-rcm">Example 9.7</a> :</p>
+<a class="reference internal" href="#ch08-example-rcm">Example 9.8</a> :</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row docutils">
 <div class="sd-col sd-d-flex-column docutils">
@@ -1000,7 +1044,7 @@ style="width:40.0%" alt="image" /></td>
 <p>The <span class="target" id="index-2"></span>minimum degree algorithm attempts to reduce the fill-in caused by
 elimination such as Gaussian elimination, LU decomposition or the
 Cholesky decomposition. The computational costs of this algorithm is
-inexpensive, and it is easy to apply and effective for most problems
+not high, and it is easy to apply and effective for most problems
 which are not too large. However, most mathematical software packages
 such as MATLAB use an approximation minimum degree, rather than the
 exact degree to minimise the computational costs. The minimum degree
@@ -1008,10 +1052,10 @@ algorithm is re-labelling of the vertices in ascending degree order.
 Nodes with lower degrees are labelled early to reduce adding many
 fill-ins.</p>
 <div class="proof example admonition" id="ch08-example-mindegree">
-<p class="admonition-title"><span class="caption-number">Example 9.9 </span></p>
+<p class="admonition-title"><span class="caption-number">Example 9.10 </span></p>
 <section class="example-content" id="proof-content">
 <p>Consider the sparse matrix and its
-corresponding adjacency graph from <a class="reference internal" href="#ch08-example-rcm">Example 9.7</a>:</p>
+corresponding adjacency graph from <a class="reference internal" href="#ch08-example-rcm">Example 9.8</a>:</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row docutils">
 <div class="sd-col sd-d-flex-column docutils">
@@ -1150,7 +1194,7 @@ patterns from the results of the reordering by the RCM, CC and MD
 methods are summarised in Figure 6. Furthermore, using the MATLAB
 command <span class="math notranslate nohighlight">\([L,U] = lu(A)\)</span> the upper triangular matrix in <span class="math notranslate nohighlight">\(U\)</span> for the full
 matrix A and the reordered matrices are also shown in Figure 6. [ Note:
-for the original matrix <span class="math notranslate nohighlight">\(bw =18\)</span> and for the RCM reordered matrix
+for the original matrix <span class="math notranslate nohighlight">\(w =18\)</span> and for the RCM reordered matrix
 <span class="math notranslate nohighlight">\(bw =7\)</span> were found using MATLAB]</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row docutils">
@@ -1243,7 +1287,7 @@ LU factors are presented in the following table:</p>
 </table>
 </div>
 <div class="proof example admonition" id="ch08-example-comparison">
-<p class="admonition-title"><span class="caption-number">Example 9.10 </span></p>
+<p class="admonition-title"><span class="caption-number">Example 9.11 </span></p>
 <section class="example-content" id="proof-content">
 <p>Consider the following sparse matrix and
 its corresponding adjacency graph.</p>
@@ -1465,7 +1509,7 @@ By Dr Zhihua Ma
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Monday 23 November 2026 15:23:12.
+  Last updated on Monday 30 November 2026 14:25:00.
   <br/>
 </p>
   </div>
