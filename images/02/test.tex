@@ -1,4 +1,4 @@
-\documentclass{standalone}
+\documentclass{article}
 %\documentclass[convert={outfile=\fig-interpolation.svg}]{standalone}
 \usepackage{tikz}
 \usepackage{tikzscale}
@@ -19,87 +19,86 @@
 }
 \usepackage{pgfplots}
 
+\usepackage{amsmath}
 
 \usepackage{xcolor}
 
 \begin{document}
-\begin{tikzpicture}[scale=1.0]
-	% Coordinate axes
-	\draw[black, line width=0.04cm, ->]
-	(0.010042846,-4.1645675) -- (9.410043,-4.1845675);
-	
-	\draw[black, line width=0.04cm, ->]
-	(0.85626674,-4.908818) -- (0.8904603,1.506021);
-	
-	% Axis labels
-	\node[anchor=west] at (9.6109915,-4.316294) {$x$};
-	\node[anchor=west] at (0.7620732,1.6815048) {$y$};
-	
-	% Function curve
-	\draw[black, line width=0.04cm]
-	(0.14658934,-3.61802)
-	.. controls (1.1399078,-3.6943762)
-	and (2.392077,-3.2812765)
-	.. (3.8675401,-2.522442289519245)
-	.. controls (5.3430033,-1.7636082)
-	and (6.355644,-0.49528882)
-	.. (6.6014614,0.13154973);
-	
-	% Points on the curve
-	\filldraw[black, line width=1pt]
-	(3.9162207,-2.4424813) circle (0.10071429);
-	
-	\filldraw[black, line width=1pt]
-	(5.653202,-1.1408684) circle (0.10071429);
-	
-	\filldraw[black, line width=1pt]
-	(1.9163358,-3.3307302) circle (0.10071429);
-	
-	% Dashed projection lines
-	\draw[black, line width=1pt, dashed, dash pattern=on 0.17638889cm off 0.10583334cm]
-	(1.9,-3.40) -- (1.9,-4.20);
-	
-	\draw[black, line width=1pt, dashed, dash pattern=on 0.17638889cm off 0.10583334cm]
-	(2.00,-3.32) -- (3.95,-3.32);
-	
-	\draw[black, line width=1pt, dashed, dash pattern=on 0.17638889cm off 0.10583334cm]
-	(3.94,-2.46) -- (5.68,-2.46);
-	
-	\draw[black, line width=1pt, dashed, dash pattern=on 0.17638889cm off 0.10583334cm]
-	(3.92,-3.33) -- (3.92,-4.15);
-	
-	\draw[black, line width=1pt, dashed, dash pattern=on 0.17638889cm off 0.10583334cm]
-	(5.66,-2.56) -- (5.66,-4.19);
-	
-	% Forward and backward differences
-	\draw[blue, line width=0.04cm]
-	(3.92,-2.5) -- (3.92,-3.32);
-	
-	\draw[magenta, line width=0.04cm]
-	(5.66,-1.1557935) -- (5.66,-2.471116);
-	
-	% Horizontal-axis sample labels
-	\node[anchor=west] at (3.8,-4.73) {$x$};
-	\node[anchor=west] at (5.0,-4.7) {$x+h$};
-	\node[anchor=west] at (1.3,-4.7) {$x-h$};
-	
-	% Function-value labels
-	\node[anchor=west] at (1.0, -2.9) { $f(x-h)$};
-	\node[anchor=west] at (3.5, -2) { $f(x)$};
-	\node[anchor=west] at (4.4 ,-0.8) { $f(x+h)$};
-	
-	% Difference labels
-	\node[anchor=west, text=magenta]
-	at (5.7559443,-1.9805113)
-	{$\Delta f(x)=f(x+h)-f(x)$};
-	
-	\node[anchor=west, text=blue]
-	at (5.872073,-3.73535)
-	{$\nabla f(x)=f(x)-f(x-h)$};
-	
-	% Secant/difference arrow
-	\draw[black, line width=0.04cm, ->]
-	(5.872073,-3.5288985) -- (3.9494925,-2.8579307);
-	
-\end{tikzpicture}
+
+
+\section{Introduction and background}
+
+Stiff ordinary differential equations (ODEs) present significant challenges for numerical integration, particularly when explicit numerical methods are employed. For stiff problems, stability considerations may impose severe restrictions on the step size, even when the solution itself varies relatively slowly. Implicit numerical methods, such as the backward differentiation formulae (BDF), are widely used to overcome these restrictions because of their favourable stability properties.
+
+Consider an initial value problem (IVP) consisting of a system of \(N\) ordinary differential equations,
+
+\[
+\begin{aligned}
+	y'(t)&=f(t,y(t)),\\
+	y(t_0)&=y_0,
+\end{aligned}
+\tag{9.1}
+\]
+
+where \(y(t)\in\mathbb R^N\), \(y_0\in\mathbb R^N\), and \(f:\mathbb R\times\mathbb R^N\to\mathbb R^N\). To advance the numerical solution from one time level to the next, linear multistep methods use several previously computed solution values and, in general, function evaluations. A general \(k\)-step linear multistep method can be written as
+
+\[
+\sum_{i=0}^{k}\alpha_i y_{n+i}
+=
+h\sum_{i=0}^{k}\beta_i f_{n+i},
+\tag{9.2}
+\]
+
+where \(f_{n+i}=f(t_{n+i},y_{n+i})\), \(h\) denotes the step size, and \(\alpha_i\) and \(\beta_i\) are coefficients defining the method. We assume, without loss of generality, that \(\alpha_k=1\).
+
+The well-known Adams methods form an important family of linear multistep methods. The Adams–Bashforth methods are explicit and use previously computed function evaluations, whereas the Adams–Moulton methods are implicit and generally involve a function evaluation at the new time level. Adams methods are widely used for nonstiff problems because they can provide high-order accuracy with relatively inexpensive computations per step. Implicit Adams methods require the solution of a nonlinear equation at each step, whereas explicit Adams–Bashforth methods do not.
+
+For stiff problems, conventional explicit methods may require excessively small step sizes to satisfy stability requirements. Implicit methods, particularly BDF methods, are often preferred because they can permit larger step sizes while maintaining stability. BDF methods are defined by the general form
+
+\[
+\sum_{i=0}^{k}\alpha_i y_{n+i}
+=
+h\beta_k f_{n+k},
+\tag{9.3}
+\]
+
+where the coefficients correspond to a \(k\)-step BDF method. BDF methods of orders one and two are A-stable, while higher-order BDF methods up to order six possess unbounded regions of absolute stability, although they are not A-stable. These stability properties make BDF methods particularly useful for stiff ODEs, subject to the accuracy and convergence requirements of the numerical integration.
+
+Since BDF methods are implicit, the solution at the new time level generally requires the solution of a nonlinear system. For a system of \(N\) ODEs, this nonlinear system can be solved using Newton-type methods. For example, the nonlinear residual associated with (9.3) can be defined as
+
+\[
+F(y_{n+k})=
+\alpha_k y_{n+k}
++\sum_{i=0}^{k-1}\alpha_i y_{n+i}
+-h\beta_k f(t_{n+k},y_{n+k}).
+\]
+
+Newton iteration involves solving a linear system whose coefficient matrix is the Jacobian of the nonlinear residual. In particular, this Jacobian is
+
+\[
+P=\alpha_k I-h\beta_kJ,
+\]
+
+where
+
+\[
+J=\frac{\partial f}{\partial y}
+\]
+
+is the Jacobian matrix of the ODE system evaluated at the current approximation to the solution. When \(\alpha_k=1\), the matrix becomes \(P=I-h\beta_kJ\). In practice, modified or simplified Newton methods may use approximations to this matrix or reuse its factorisation to reduce computational cost.
+
+The solution of these linear systems can represent a substantial proportion of the computational cost of stiff ODE solvers, particularly for large systems. The choice of linear algebra solver therefore plays an important role in the efficiency of stiff ODE integration.
+
+Linear systems arising in this context are commonly solved using either direct or iterative methods. Direct methods, such as Gaussian elimination and LU factorisation, provide solutions through matrix factorisation and subsequent triangular solves. These methods are widely used in established stiff ODE solvers, including GEAR, LSODE and VODE.
+
+For large sparse systems, however, direct factorisation may become computationally expensive and require substantial memory, particularly when fill-in occurs during factorisation. Iterative methods offer an alternative approach. The Jacobi method is a simple example of an iterative solver, while Krylov subspace methods, including GMRES and conjugate gradient methods, are widely used in scientific and engineering applications, including computational fluid dynamics. These methods construct approximate solutions using matrix-vector products and Krylov subspaces, and are often combined with preconditioning techniques to improve convergence.
+
+Stiff ODE solvers such as LSODPK and VODEPK incorporate preconditioned Krylov subspace methods for solving the linear systems arising in their nonlinear solution procedures. Consequently, understanding sparse matrix structures, matrix reordering, direct factorisation and iterative solution techniques is essential for the efficient numerical solution of large-scale stiff ODE systems.
+
+**Remark 9.1.** The main computational challenges associated with stiff ODE problems can be summarised as follows:
+
+- Stiff problems often require implicit numerical methods to avoid severe stability restrictions on the step size.
+- Implicit methods involve the solution of nonlinear systems, which in turn require the solution of linear systems.
+- For large-scale problems, these linear systems are often sparse, and their efficient solution requires appropriate sparse direct or iterative methods.
+
 \end{document}

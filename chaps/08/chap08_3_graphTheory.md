@@ -1,15 +1,15 @@
 # Matrix Sparsity and Graph Theory
 
-A graph $G = \{v,E\}$ consists of a set of vertices $v\text{(nodes)}$
+A graph $G = \{v,E\}$ consists of a set of vertices $v$ (nodes)
 and a set of edges $E$ connecting the vertices. A graph can be used to
 represent the nonzero pattern of a sparse matrix. Any symmetric sparse
 matrix can be represented by a graph $G$ where there is an edge from
-vertex $i\text{(row)}$ to vertex $j\text{(column)}$ and a letter
+vertex $i$ (row) to vertex (column) and a letter
 or symbol represents the nonzero entry, e.g. $a_{ij}$.
 
-Associated with each graph is an {index}`adjacency matrix` $A = (a_{ij})$:
+Associated with each graph is an {index}`adjacency matrix` $A = [a_{ij}]$:
 
-$$(a_{ij})=\begin{cases}
+$$[a_{ij}]=\begin{cases}
         1, & \text{if an edge exists},\\
         0, & \text{otherwise}.
     \end{cases}$$
@@ -17,23 +17,16 @@ $$(a_{ij})=\begin{cases}
 The degree of a node in a graph is the number of nodes adjacent to it
 (or the number of edges connected to it).
 
-:::::{prf:example}
+:::{note}
+In practical applications, the nonzero entries of a sparse matrix are generally not restricted to unity but may assume arbitrary numerical values.
+:::
 
-Consider the following matrix $A$ and its corresponding adjacency graph.
+:::::{prf:example}
+:label: ch08-example-1
+
+Consider the following graphs and its adjacency matrix $A$ (sometimes called connectivity matrix).
 
 ::::{grid}
-:::{grid-item-card} Matrix
-$$
-A=
-    \begin{bmatrix}
-      1 & 1 & 0 & 0 & 1 \\
-      1 & 1 & 1 & 1 & 0 \\
-      0 & 1 & 1 & 1 & 0 \\
-      0 & 1 & 1 & 1 & 1 \\
-      1 & 0 & 0 & 1 & 1
-    \end{bmatrix}
-$$
-:::
 
 :::{grid-item-card} Graph
 ```{tikz}  
@@ -53,6 +46,21 @@ $$
 }
 ```
 :::
+
+:::{grid-item-card} Matrix
+$$
+A=
+    \begin{bmatrix}
+      1 & 1 & 0 & 0 & 1 \\
+      1 & 1 & 1 & 1 & 0 \\
+      0 & 1 & 1 & 1 & 0 \\
+      0 & 1 & 1 & 1 & 1 \\
+      1 & 0 & 0 & 1 & 1
+    \end{bmatrix}
+$$
+:::
+
+
 ::::
 
 
@@ -74,22 +82,10 @@ text(3,0.9,'5');
 :::::
 
 :::::{prf:example}
+:label: ch08-example-2
 
-Consider the following matrix $A$ and its corresponding adjacency graph.
+Consider the following graph and its adjacency matrix $A$.
 ::::{grid}
-:::{grid-item-card} Matrix
-$$
-A=
-    \begin{bmatrix}
-      1 & 1 & 0 & 0 & 1 & 0\\
-      1 & 1 & 1 & 0 & 0 & 1\\
-      0 & 1 & 1 & 0 & 0 & 0\\
-      0 & 0 & 0 & 1 & 1 & 0\\
-      1 & 0 & 0 & 1 & 1 & 1\\
-      0 & 1 & 0 & 0 & 1 & 1\\
-    \end{bmatrix}
-$$
-:::
 
 :::{grid-item-card} Graph
 ```{tikz}  
@@ -109,6 +105,20 @@ $$
 {   \draw (N\n) to (N\m);
 }
 ```
+:::
+
+:::{grid-item-card} Matrix
+$$
+A=
+    \begin{bmatrix}
+      1 & 1 & 0 & 0 & 1 & 0\\
+      1 & 1 & 1 & 0 & 0 & 1\\
+      0 & 1 & 1 & 0 & 0 & 0\\
+      0 & 0 & 0 & 1 & 1 & 0\\
+      1 & 0 & 0 & 1 & 1 & 1\\
+      0 & 1 & 0 & 0 & 1 & 1\\
+    \end{bmatrix}
+$$
 :::
 ::::
 
@@ -134,6 +144,7 @@ non-zero elements) of any matrix A.
 :::::
 
 :::{prf:example}
+:label: ch08-example-3
 
 Enter the matrix A in MATLAB
 
@@ -173,7 +184,9 @@ by $nnz=10$ in Fig. 3.
 ::::
 
 :::{prf:example}
-Define the matrix $A$, from Example 2, in
+:label: ch08-example-4
+
+Define the matrix $A$, from {prf:ref}`ch08-example-2`, in
 MATLAB, followed by the command spy(A), gives:
 
 ```matlab

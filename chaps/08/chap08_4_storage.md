@@ -31,8 +31,7 @@ scheme representation of matrix $A$ is shown in the following table:
 |      $a_{ij}$ | 1 |  1 |  1 |  2 |  6 |  3 |  5 |  7 |  8 |  4  |
 
 
-From the table, the second column $i = 4$, $j= 1$. This means the matrix
-element is 1 in this example. For sparse matrices, MATLAB uses the same
+From the table, the second column $i = 4$, $j= 1$ and $a_{ij}=1$. This means the matrix element $a_{41}=1$. For sparse matrices, MATLAB uses the same
 approach to store the nonzero elements and their indices. The
 `sparse` function generates matrices in the MATLAB sparse storage
 organisation. It converts a full matrix to sparse form by only
@@ -86,7 +85,7 @@ The number of bytes used in the sparse version is less than the full
 version, since the zero elements are not stored. For a large scale
 sparse matrix system, this leads to significant savings in data storage.
 For example for a $1100\times 1100$ matrix the storage saving is
-significant:-
+significant:
 
     full      1100x1100          9680000    double
     sparse    1100x1100          5004       double
