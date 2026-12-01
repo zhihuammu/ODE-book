@@ -39,16 +39,16 @@ The bandwidth of a matrix $\mathbf{A}=[a_{ij}]$ is the maximum value of $|i-j|$ 
 Using lower bandwidth and upper bandwidth, the (half) bandwidth of $\mathbf{A}$ can also be calculated as 
 
 $$
-    w = \max (w_L, w_T)
+    w = \max (w_L, w_U)
 $$
 ```
 
 :::{note}
 - A matrix is called a band matrix or banded matrix if its bandwidth is reasonably small. 
 
-- For a symmetric matrix, $W_L=W_U$.
+- For a symmetric matrix, $w_L=w_U$.
 
-- For a diagonal matrix, $W_L=W_U=0$.
+- For a diagonal matrix, $w_L=w_U=0$.
 :::
 
 <!-- 
